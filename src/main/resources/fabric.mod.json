@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "lowendboost",
+  "version": "${version}",
+  "name": "LowEndBoost",
+  "description": "Performance measurement and low-end optimizations for very weak GPUs (built for an Intel HD 4000).",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.lowendboost.LowEndBoostClient"]
+  },
+  "mixins": [
+    {
+      "config": "lowendboost.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
