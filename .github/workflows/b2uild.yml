@@ -1,0 +1,23 @@
+
+      - name: Extract Minecraft renderer source code
+        if: always()
+        run: |
+          gradle genSources --stacktrace
+          mkdir -p out mc-src
+          for jar in $(find "$HOME/.gradle" ./.gradle -name '*sources.jar' 2>/dev/null); do
+            if unzip -l "$jar" | grep -q 'net/minecraft/client/renderer/LevelRenderer.java'; then
+              echo "Using $jar"
+              unzip -q -o "$jar" 'net/minecraft/client/renderer/*' 'com/mojang/blaze3d/*' -d mc-src
+              (cd mc-src && zip -r -q ../out/minecraft-render-sources.zip .)
+              break
+            fi
+          done
+          ls -la out
+
+      - name: Upload renderer sources
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: minecraft-render-sources
+          path: out/minecraft-render-sources.zip
+          if-no-files-found: error
